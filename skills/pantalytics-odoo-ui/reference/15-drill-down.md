@@ -43,7 +43,9 @@ a stat button to it. Single values never become rows: a row for "Runs As" is a f
    One row at a time carries it: the first one that is not done.
 5. **Chevron**: opens the next level. An arrow out (`open_in_new`) when it opens another site.
 6. **Off row**: grey, the reason in place of the value ("Add a Key first"), no chevron, does not open.
-   Never hidden: a missing row reads as a missing feature.
+   Never hidden once the set-up is done: then a missing row reads as a missing feature.
+   During the first set-up it is the other way round (progressive disclosure): a row appears when the
+   step before it is done, as iPhone's Settings shows only "Sign in to your iPhone" until you sign in.
 7. **Back**: Odoo's breadcrumb; on a phone the back arrow with the level's name. Nothing of our own.
 
 ## Rules

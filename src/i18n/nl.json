@@ -682,7 +682,7 @@
   "odoo.drill.4.name": "Chevron",
   "odoo.drill.4.desc": "Opent het volgende niveau als pagina.",
   "odoo.drill.5.name": "Rij die uit staat",
-  "odoo.drill.5.desc": "Grijs met de reden. Nooit verborgen.",
+  "odoo.drill.5.desc": "Grijs met de reden. Nooit verborgen na de set-up; tijdens de eerste set-up verschijnt een rij pas als de stap ervoor klaar is.",
   "odoo.drill.6.name": "Terug",
   "odoo.drill.6.desc": "Odoo's breadcrumb, op een telefoon de terugpijl. Die noemt het deel, niet nog eens het record.",
   "odoo.drill.rule": "Alleen als minstens twee delen van het record meer dan één waarde zijn of zelf fout kunnen zijn; anders het formulier. Eén kaart van hooguit zeven rijen, in de volgorde van het werk. Een rij die klopt zegt verder niets. Hooguit drie niveaus. Een instelling staat in haar rij: een schakelaar voor aan of uit, een menu voor een paar keuzes. Technische rijen staan onder een ingeklapt Advanced dat opengaat als er iets in wacht. Geen knoppen of links in een rij: de actie staat op het niveau dat de rij opent.",
