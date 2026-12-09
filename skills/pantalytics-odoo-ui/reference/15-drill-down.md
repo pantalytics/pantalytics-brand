@@ -34,16 +34,23 @@ a stat button to it. Single values never become rows: a row for "Runs As" is a f
 
 1. **Row**: the whole row is the button. Label left, Title Case, 1-3 words.
 2. **Value**: grey, right, 1-3 words ("1 line", "Mitchell Admin"). Red (`text-danger`) when it is wrong.
-3. **Count**: Odoo's `badge rounded-pill text-bg-danger`, only when something waits for the user. A level's
-   counts add up on the row that opens it, like an app badge on iPhone.
-4. **Chevron**: opens the next level. An arrow out (`open_in_new`) when it opens another site.
-5. **Off row**: grey, the reason in place of the value ("Add a Key first"), no chevron, does not open.
+3. **Count**: Odoo's `badge rounded-pill text-bg-danger`, only when something broke or needs the user
+   after set-up (a mailbox that stopped, a key that is refused). It sits right next to the chevron, in place
+   of the value. A level's counts add up on the row that opens it, like an app badge on iPhone. Never for a
+   step that is simply not done yet during the first set-up: red is a warning, and a new user reads it as
+   one. A skipped step may get a count later, as iPhone's "Finish Setting Up" does.
+4. **Next step** (first set-up only): the value in Odoo's link colour (`text-primary`), "Set Up", no count.
+   One row at a time carries it: the first one that is not done.
+5. **Chevron**: opens the next level. An arrow out (`open_in_new`) when it opens another site.
+6. **Off row**: grey, the reason in place of the value ("Add a Key first"), no chevron, does not open.
    Never hidden: a missing row reads as a missing feature.
-6. **Back**: Odoo's breadcrumb; on a phone the back arrow with the level's name. Nothing of our own.
+7. **Back**: Odoo's breadcrumb; on a phone the back arrow with the level's name. Nothing of our own.
 
 ## Rules
 
 - A row that is right says nothing more: label, grey value, chevron. No icon, no help line, no tick.
+- A row holds no buttons or links (Connect, Disconnect, Sign In). The action sits behind the row, on the
+  level it opens; Disconnect is a secondary button in that level's header.
 - Rows in the order of the work (the set-up order). The first row that waits is the next step.
 - One card, <= 7 rows. Two or three cards only when the parts fall apart in groups; then each card gets
   an Odoo `<separator string="..."/>` title, never a sentence under it.
