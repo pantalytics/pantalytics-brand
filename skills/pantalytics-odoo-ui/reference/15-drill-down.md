@@ -34,16 +34,33 @@ a stat button to it. Single values never become rows: a row for "Runs As" is a f
 
 1. **Row**: the whole row is the button. Label left, Title Case, 1-3 words.
 2. **Value**: grey, right, 1-3 words ("1 line", "Mitchell Admin"). Red (`text-danger`) when it is wrong.
-3. **Count**: Odoo's `badge rounded-pill text-bg-danger`, only when something waits for the user. A level's
-   counts add up on the row that opens it, like an app badge on iPhone.
-4. **Chevron**: opens the next level. An arrow out (`open_in_new`) when it opens another site.
-5. **Off row**: grey, the reason in place of the value ("Add a Key first"), no chevron, does not open.
-   Never hidden: a missing row reads as a missing feature.
-6. **Back**: Odoo's breadcrumb; on a phone the back arrow with the level's name. Nothing of our own.
+3. **Count**: Odoo's `badge rounded-pill text-bg-danger`, only when something broke or needs the user
+   after set-up (a mailbox that stopped, a key that is refused). It sits right next to the chevron, in place
+   of the value. A level's counts add up on the row that opens it, like an app badge on iPhone. Never for a
+   step that is simply not done yet during the first set-up: red is a warning, and a new user reads it as
+   one. A skipped step may get a count later, as iPhone's "Finish Setting Up" does.
+4. **Next step** (first set-up only): the value in Odoo's link colour (`$link-color`, #017e84 on 17-20;
+   not `text-primary`, which is the purple brand colour), "Set Up", no count. One row at a time carries
+   it: the first one that is not done.
+5. **Chevron**: opens the next level. An arrow out (`open_in_new`) when it opens another site.
+6. **Off row**: grey, the reason in place of the value ("Add a Key first"), no chevron, does not open.
+   Never hidden once the set-up is done: then a missing row reads as a missing feature.
+   During the first set-up it is the other way round (progressive disclosure): a row appears when the
+   step before it is done, as iPhone's Settings shows only "Sign in to your iPhone" until you sign in.
+7. **Back**: Odoo's breadcrumb; on a phone the back arrow with the level's name. Nothing of our own.
 
 ## Rules
 
 - A row that is right says nothing more: label, grey value, chevron. No icon, no help line, no tick.
+- A row that is wrong says it with the count alone, never with a red line under the label. Why it is
+  wrong is on the level it opens: a short red row (1-3 words, "Sign-In Expired") with the fix under it.
+- A row holds no buttons or links (Connect, Disconnect, Sign In). The action sits behind the row, on the
+  level it opens, as a row of its own: an action row is its label in the link colour, no value, no
+  chevron ("Run Now", "Sign In Again"); a destructive one is red and sits alone in the last card
+  ("Disconnect", "Archive"), with a confirmation. A level has no buttons in its header or its sheet.
+- A row that opens nothing (a single read-only value) is not a button: a plain `div`, not focusable.
+- No sentence under a card, no footer explaining the screen. One exception per screen at most, when
+  the owner asks for it (a fact the user cannot see elsewhere, such as which address sends for now).
 - Rows in the order of the work (the set-up order). The first row that waits is the next step.
 - One card, <= 7 rows. Two or three cards only when the parts fall apart in groups; then each card gets
   an Odoo `<separator string="..."/>` title, never a sentence under it.
@@ -61,8 +78,8 @@ a stat button to it. Single values never become rows: a row for "Runs As" is a f
   summed red count on its title. At most one Advanced per page.
 - A result to look at is not a setting: a preview, a sample, a log is Odoo's smart button
   (`oe_button_box`) at the top of the sheet, never a row in the card.
-- The header keeps its rules: one `btn-primary`, the health badge right. The count says where, the badge
-  says whether.
+- A level's header holds no buttons; the record page above it keeps Odoo's header rules. The count says
+  where, nothing green says whether: what is right is silent.
 
 ## Settings in a row
 
@@ -123,15 +140,17 @@ Template: Bootstrap's `list-group` (in every Odoo) and Odoo's badge, so no colou
 
 ```xml
 <t t-name="my_module.DrillRows">
-  <div class="list-group o_drill_rows" role="list">
-    <button t-foreach="this.rows" t-as="row" t-key="row.key" type="button" role="listitem"
+  <div class="list-group o_drill_rows">  <!-- no role="listitem" on a button: it hides that it is one -->
+    <button t-foreach="this.rows" t-as="row" t-key="row.key" type="button"
             class="list-group-item list-group-item-action d-flex align-items-center gap-3"
             t-att-class="{ 'text-muted': row.disabled }" t-att-disabled="row.disabled"
             t-on-click="() => this.open(row)">
       <span class="flex-grow-1 text-truncate" t-esc="row.label"/>
       <span t-att-class="row.tone === 'danger' and !row.disabled ? 'text-danger' : 'text-muted'"
             t-esc="row.disabled ? row.reason : row.value"/>
-      <span t-if="row.count and !row.disabled" class="badge rounded-pill text-bg-danger" t-esc="row.count"/>
+      <span t-if="row.count and !row.disabled" class="badge rounded-pill text-bg-danger">
+        <t t-esc="row.count"/><span class="visually-hidden"> to fix</span>
+      </span>
       <i t-if="!row.disabled" class="oi text-muted" data-icon="chevron_forward"/>  <!-- 18/19: fa fa-chevron-right -->
     </button>
   </div>
