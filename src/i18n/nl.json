@@ -656,7 +656,7 @@
   "odoo.settings.7.desc": "Eén regel die zegt wat de instelling doet.",
   "odoo.settings.8.name": "Link",
   "odoo.settings.8.desc": "Opent de configuratie achter de instelling.",
-  "odoo.settings.rule": "Eén sectie per product, hooguit drie blokken, vinkjes en geen schakelaars, één regel uitleg per instelling.",
+  "odoo.settings.rule": "Eén sectie per product, hooguit drie blokken, vinkjes en geen schakelaars, één regel uitleg per instelling. Onze eigen sectie mag ook één kolom zijn met één kaart van rijen: koppelingen met hun status en een pijltje, schakelaars in de rij (een afwijking).",
   "odoo.wizard.title": "Wizard",
   "odoo.wizard.desc": "Een dialoog voor één korte stap, over het huidige scherm heen. Het scherm erachter blijft zichtbaar, dus de gebruiker raakt zijn plek niet kwijt.",
   "odoo.wizard.1.name": "Titel",
