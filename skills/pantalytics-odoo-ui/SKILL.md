@@ -42,7 +42,8 @@ These are ours, on purpose; no Odoo user knows them yet.
 3. **Settings in a row**: on/off is a toggle in the drill-down row, a choice
    among 2-5 a pop-up menu in the row, technical rows under a folded
    Advanced, a preview as a smart button. Apple's HIG; only on a drill-down
-   page. `reference/15-drill-down.md`, Settings in a row.
+   page, or in our Settings section as one card (7). `reference/15-drill-down.md`,
+   Settings in a row.
 4. **A sync line** on top of a drill-down card that moves data between two
    systems: Odoo's name left, the other system's right, one line per
    direction with an arrow towards where the data goes. On: Odoo's success
@@ -58,6 +59,16 @@ These are ours, on purpose; no Odoo user knows them yet.
    the sync level, a slider with a checkmark table of what comes into Odoo).
    A plain selection hides the consequence; this shows it. Give it a page of
    its own, opened from a drill-down row.
+7. **Our Settings section as one card** where it holds connections (an
+   account, a workspace, GitHub) and a few switches: one column at most
+   46rem wide, the app's title, then one card of drill-down rows. A
+   connection row shows its state in grey (Not connected, Connected as X)
+   and a chevron that opens the connect flow; on/off is a toggle in its
+   row and still waits for Save. Never Odoo's two-column setting grid for
+   these: side by side, a connection and a checkbox read as unrelated.
+   Odoo's Settings frame (app rail, Save, Discard, search) stays. First in
+   Pantalytics Apps (`pan_apps`, 15-12-2026); Mail Pro's one-column
+   checklist is the same idea. `reference/08-settings.md`, Pantalytics verdict.
 
 ## Build order
 

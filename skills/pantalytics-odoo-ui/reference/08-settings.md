@@ -133,5 +133,10 @@ Phone:
   (or the 20 app dropdown) and the checkbox in one look, and taps Save without searching. Fails if it
   names two places.
 
+Deviation (SKILL.md, 7): a section of ours that holds connections plus a few switches is one column,
+at most 46rem, with one card of drill-down rows instead of the two-column grid. Its toggles are
+fields of `res.config.settings` like any other and wait for Save; a connection row opens its flow
+and changes nothing on the page.
+
 Contradiction with our rules: none on desktop. On a 20 phone a switch is shown for a value saved later,
 which breaks ui.when.12; it is Odoo chrome, so Native wins there.

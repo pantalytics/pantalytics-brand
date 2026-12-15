@@ -656,7 +656,7 @@
   "odoo.settings.7.desc": "One line that says what the setting does.",
   "odoo.settings.8.name": "Link",
   "odoo.settings.8.desc": "Opens the configuration behind the setting.",
-  "odoo.settings.rule": "One section per product, at most three blocks, checkboxes and not switches, one line of help per setting.",
+  "odoo.settings.rule": "One section per product, at most three blocks, checkboxes and not switches, one line of help per setting. Our own section may instead be one column with one card of rows: connections with their state and a chevron, switches in the row (a deviation).",
   "odoo.wizard.title": "Wizard",
   "odoo.wizard.desc": "A dialog for one short step, on top of the current screen. The screen behind stays visible, so the user keeps their place.",
   "odoo.wizard.1.name": "Title",
