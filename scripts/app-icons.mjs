@@ -128,6 +128,64 @@ const ICONS = {
       bloom(158, 124, 10),
     install: ["odoo-knowledge-pro/pan_knowledge_pro"],
   },
+  "open-accounting": {
+    label: "Open Accounting",
+    // A desk calculator, display is the bloom.
+    glyph:
+      `<rect x="80" y="66" width="96" height="124" rx="10" ${LINE}/>` +
+      `<rect x="96" y="82" width="64" height="24" rx="4" ${line(6)}/>` +
+      [104, 128, 152].map((x) => dot(x, 130) + dot(x, 152) + dot(x, 174)).join("") +
+      bloom(128, 94, 9),
+    install: [
+      "odoo-open-accounting/pan_accounting",
+      "odoo-open-accounting/pan_accounting_prepare",
+      "odoo-open-accounting/pan_l10n_nl_books",
+    ],
+  },
+  "open-sign": {
+    label: "Open Sign",
+    // A fountain pen finishing a signature.
+    glyph:
+      `<path d="M 104 150 L 112 122 L 170 64 L 190 84 L 132 142 Z M 112 122 L 132 142" ${LINE}/>` +
+      `<path d="M 72 178 C 96 156, 108 160, 100 176 C 94 190, 130 168, 134 176 C 138 186, 160 176, 182 174" ${line(6)}/>` +
+      bloom(158, 96, 10),
+    install: ["odoo-open-sign/pan_sign"],
+  },
+  "open-helpdesk": {
+    label: "Open Helpdesk",
+    // A lifebuoy.
+    glyph:
+      `<circle cx="128" cy="128" r="60" ${LINE}/><circle cx="128" cy="128" r="30" ${LINE}/>` +
+      `<path d="M 86 86 L 107 107 M 170 86 L 149 107 M 86 170 L 107 149 M 170 170 L 149 149" ${LINE}/>` +
+      bloom(128, 83, 10),
+    install: ["odoo-open-helpdesk/pan_helpdesk"],
+  },
+  "open-documents": {
+    label: "Open Documents",
+    // A folder with paper sticking out.
+    glyph:
+      `<path d="M 68 176 V 88 H 108 L 120 102 H 188 V 176 Z" ${LINE}/>` +
+      `<path d="M 92 86 V 72 H 168 V 100" ${line(6)}/>` +
+      bloom(128, 140, 16),
+    install: ["odoo-open-documents/pan_documents"],
+  },
+  "open-field-service": {
+    label: "Open Field Service",
+    // A toolbox, latch is the bloom.
+    glyph:
+      `<rect x="66" y="106" width="124" height="74" rx="8" ${LINE}/>` +
+      `<path d="M 104 106 V 84 H 152 V 106 M 66 136 H 190" ${LINE}/>` +
+      bloom(128, 138, 12),
+    install: ["odoo-open-field-service/pan_field_service"],
+  },
+  "open-dashboards": {
+    label: "Open Dashboards",
+    // Rising bars, the tallest is the bloom.
+    glyph:
+      `<path d="M 64 182 H 192 M 78 182 V 150 H 98 V 182 M 114 182 V 124 H 134 V 182 M 152 182 V 94 H 172 V 182" ${LINE}/>` +
+      bloom(162, 132, 9),
+    install: ["odoo-open-dashboards/pan_dashboards"],
+  },
 };
 
 const ring = `

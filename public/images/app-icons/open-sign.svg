@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <circle cx="128" cy="128" r="112" fill="#ffffff"/>
+  <path fill="#1a4f8c" fill-rule="evenodd" d="M 0,128 A 128,128 0 1,0 256,128 A 128,128 0 1,0 0,128 Z M 15.5,128 A 112.5,112.5 0 1,0 240.5,128 A 112.5,112.5 0 1,0 15.5,128 Z"/>
+  <path fill="#c0d6e4" fill-rule="evenodd" d="M 16,128 A 112,112 0 1,0 240,128 A 112,112 0 1,0 16,128 Z M 32,128 A 96,96 0 1,0 224,128 A 96,96 0 1,0 32,128 Z"/>
+  <path d="M 104 150 L 112 122 L 170 64 L 190 84 L 132 142 Z M 112 122 L 132 142" fill="none" stroke="#1a4f8c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 72 178 C 96 156, 108 160, 100 176 C 94 190, 130 168, 134 176 C 138 186, 160 176, 182 174" fill="none" stroke="#1a4f8c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158" cy="96" r="17" fill="#9b99ff" opacity="0.3"/><circle cx="158" cy="96" r="10" fill="#9b99ff"/>
+</svg>
