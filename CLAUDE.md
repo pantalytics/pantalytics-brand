@@ -18,11 +18,13 @@ One ring, one object, one accent. Every app icon is the vector logo ring
 with a Flux-drawn object inside: cartoon-style navy ink on cream paper
 with exactly one purple watercolour accent (envelope with wax seal,
 palette, owl for Self-Learning, sparkles for AI Pro, an open safe for
-Vaults). The six Open apps are a family of their own: a playful sumi-e
-animal holding the object, in loose bamboo-brush strokes (lucky cat with
-soroban for Accounting, fox with calligraphy brush for Sign, shiba with
-headset for Helpdesk, tanuki with folder for Documents, snow monkey with
-wrench for Field Service, koi over rising bars for Dashboards). No robots. MCP
+Vaults). The six Open apps are the exception on colour: the object is
+painted in loose Japanese bamboo-brush strokes and coloured with the palette
+of the matching Odoo Enterprise icon instead of purple (calculator with
+receipt for Accounting, contract with signature for Sign, lifebuoy for
+Helpdesk, folder for Documents, toolbox for Field Service, rising bars for
+Dashboards). The object must say what the app does: animals holding the
+object were tried and rejected. No robots. MCP
 Pro is the exception: it uses the official Model Context Protocol mark
 painted as a sumi-e brushstroke, not a plug. Odoo Agents has no icon:
 it is folded into the Pantalytics suite. Abstract glyphs and traced-vector renders were both tried
