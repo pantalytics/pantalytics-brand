@@ -119,7 +119,7 @@ Phone:
 **Native.** Never restyle, never build a settings page of our own inside Odoo. Our Settings page type
 (ui.page.3) maps 1:1: block = section, setting = row. Rules, each checkable:
 
-- One `<app>` per product, with our ring icon; 0 extra apps for sub-features.
+- One `<app>` per product, with our app icon; 0 extra apps for sub-features.
 - At most 3 `<block>`s per app and 6 `<setting>`s per block; advanced ones behind `groups="base.group_no_one"`.
 - 0 block `help` tips (`<h3 class="o_setting_tip">`). Setting `help` is one sentence, at most 12 words,
   says what it does, not how it works. No `title` tooltips longer than one sentence.

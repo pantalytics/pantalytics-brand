@@ -14,33 +14,35 @@ npm run icons        # Render app icons, logo mark and favicons from scripts/app
 
 ## Icon system
 
-One ring, one object, one accent. Every app icon is the vector logo ring
-with a Flux-drawn object inside: cartoon-style navy ink on cream paper
-with exactly one purple watercolour accent (envelope with wax seal,
-palette, owl for Self-Learning, sparkles for AI Pro, an open safe for
-Vaults). The six Open apps are the exception on colour: the object is
-painted in loose Japanese bamboo-brush strokes and coloured with the palette
-of the matching Odoo Enterprise icon instead of purple (calculator with
-receipt for Accounting, contract with signature for Sign, lifebuoy for
-Helpdesk, folder for Documents, toolbox for Field Service, rising bars for
-Dashboards). The object must say what the app does: animals holding the
-object were tried and rejected. No robots. MCP
-Pro is the exception: it uses the official Model Context Protocol mark
-painted as a sumi-e brushstroke, not a plug. Odoo Agents has no icon:
-it is folded into the Pantalytics suite. Abstract glyphs and traced-vector renders were both tried
-and rejected: nobody could tell the apps apart, or it looked machine-made.
+One symbol, two related colours, woodblock ink, no background. The set covers
+our own apps and the apps of Odoo Community, so a home screen looks like one
+family.
 
-Pipeline in `scripts/app-icons.mjs`: the vector glyph per icon is the
-fallback and the brief; a painting in `flux-output/icons/<name>.png`
-(square, object centred, cream paper edge to edge) overrides it and is
-cropped to the drawing, cut to a disc and set in the ring. Flux prompt
-recipe: "Charming cartoon-style ink illustration of <object>, instantly
-recognisable ... navy #1b3a5c dip pen ... one soft purple #9b99ff
-watercolour wash as the only colour ... cream #f3eee4 cotton watercolour
-paper fills the frame edge to edge ... fills about 65% of the frame ...
-no text, no letters", 1:1, 1k, no reference image. Flux allows 8
-concurrent renders. `npm run icons -- --install` copies the PNGs into
-the Odoo addon repos listed per icon in the script.
+- **The symbol says what the app does.** One idea, drawn by us in chunky flat
+  shapes with round corners, readable at 24 px. No outlines, gloss, shadow,
+  text, animals or robots; never traced from Odoo or anyone else. MCP Pro is the
+  exception on the object: the official Model Context Protocol mark.
+- **Exactly two colours of one family**, a dark and a light one, at most about
+  60 degrees of hue apart. People find an app by its colour, so an Odoo app
+  stays near a colour of Odoo's own icon, and apps that often stand together
+  differ in hue, or in lightness and shape. MCP Pro is petrol and purple.
+- **White is a gap, not paint.** Odoo Enterprise and Open Style draw the white
+  tile themselves, so `static/description/icon.png` holds the bare symbol on a
+  transparent background, 92% of the canvas on its longest side (a full block a
+  little less). Only a place that draws no tile gets the version with one.
+
+Pipeline: `scripts/app-icons.data.mjs` says what to draw (label, object, two
+colours, SVG), `scripts/app-icons.mjs` how it looks (size, ink, tile). The grain
+comes from `scripts/app-icons-wood.jpg`; the SVG files are the clean drawing
+without it. `npm run icons` writes `public/images/app-icons/<name>.png` (bare)
+and `tile/<name>.png`, and `_contact-sheet.png` to judge by eye: on the tile, in
+greyscale, and bare on white, grey and dark. `-- --install` copies the bare PNGs
+into the Odoo addon repos listed per icon; `-- --odoo <folder>` writes the
+Community set for Open Style with its `index.json`. The brand page reads the
+same data file. The logo mark and the favicon keep the ring.
+
+Tried and rejected: painted objects in a ring, gradient tiles with gloss, one
+colour for all apps, and bright unrelated colour pairs.
 
 ## Skills: one source for people and AI
 
