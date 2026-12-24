@@ -1,15 +1,15 @@
 /**
  * App banners: the first `images` entry of each Odoo module, which is the
  * only picture the Odoo app store shows on its cards (and the thumbnail on
- * the MCP Pro app store tiles). One template for every app: the painted
- * app icon, the app's name and one tagline on the brand's dark ground.
+ * the MCP Pro app store tiles). One template for every app: the
+ * app icon on its tile, the app's name and one tagline on the brand's dark ground.
  *
  * 1120x560 (2:1, the Odoo store card). Everything sits inside the 16:9
  * centre, because the MCP Pro tile crops the banner to 16:9.
  *
  * Renders HTML with headless Chrome so the self-hosted Murecho is used.
  * Run `npm run icons` first: the banners take the icons from
- * public/images/app-icons/.
+ * public/images/app-icons/tile/.
  *
  * Usage:
  *   node scripts/app-banners.mjs            # render into public/images/app-banners/
@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const GITHUB = resolve(ROOT, "..");
-const ICONS = resolve(ROOT, "public/images/app-icons");
+const ICONS = resolve(ROOT, "public/images/app-icons/tile");
 const FONTS = resolve(ROOT, "public/fonts");
 const OUT = resolve(ROOT, "public/images/app-banners");
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

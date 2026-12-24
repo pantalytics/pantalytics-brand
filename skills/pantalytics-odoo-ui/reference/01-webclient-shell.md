@@ -117,7 +117,7 @@ Never restyled, never replaced. Our taste shows only in what we add, which is al
 |---|---|
 | Templates/SCSS/patches on navbar, home menu, user menu, burger menu, systray container | 0 |
 | Root menuitems per Pantalytics app | 1 (0 when folded into the Pantalytics suite) |
-| App icon | Our ring PNG in `static/description/icon.png`; never a glyph `web_icon` |
+| App icon | Our symbol in `static/description/icon.png`, transparent and without a tile (Odoo draws it); never a glyph `web_icon` |
 | Top-level sections per app | <= 5, Configuration last, Settings first inside it |
 | Menu depth | <= 2 (section > item) |
 | Section label length | <= 20 characters, so it fits the phone sidebar |

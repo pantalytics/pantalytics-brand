@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "@/i18n/config";
 import { useTranslations } from "@/i18n/utils";
+import { ICONS } from "../../scripts/app-icons.data.mjs";
 
 interface Props {
   lang?: Locale;
@@ -9,24 +10,11 @@ interface Props {
 const { lang = "nl" } = Astro.props;
 const t = useTranslations(lang);
 
-// Order matches scripts/app-icons.mjs; the label is the product name.
-const icons = [
-  { file: "pantalytics", label: "Pantalytics" },
-  { file: "mcp-pro", label: "MCP Pro" },
-  { file: "audit-log", label: "Audit Log" },
-  { file: "user-roles", label: "User Roles" },
-  { file: "outlook-pro", label: "Outlook Pro" },
-  { file: "ai-pro", label: "AI Pro" },
-  { file: "self-learning", label: "Odoo Self-Learning" },
-  { file: "style-pro", label: "Style Pro" },
-  { file: "knowledge-pro", label: "Knowledge Pro" },
-  { file: "vaults", label: "Pantalytics Vaults" },
-  { file: "open-accounting", label: "Open Accounting" },
-  { file: "open-sign", label: "Open Sign" },
-  { file: "open-helpdesk", label: "Open Helpdesk" },
-  { file: "open-documents", label: "Open Documents" },
-  { file: "open-field-service", label: "Open Field Service" },
-  { file: "open-dashboards", label: "Open Dashboards" },
+// The list the icons are rendered from, so the page cannot fall behind.
+const all = Object.entries(ICONS).map(([file, { label }]) => ({ file, label }));
+const groups = [
+  { title: t("logo.icons.own"), icons: all.filter(({ file }) => !file.startsWith("odoo-")) },
+  { title: t("logo.icons.odoo"), icons: all.filter(({ file }) => file.startsWith("odoo-")) },
 ];
 ---
 
@@ -37,16 +25,28 @@ const icons = [
   <li>{t("logo.icons.rule.2")}</li>
   <li>{t("logo.icons.rule.3")}</li>
 </ul>
-<div class="icon-grid">
-  {icons.map((icon) => (
-    <a class="icon-card" href={`/images/app-icons/${icon.file}.png`} download>
-      <img src={`/images/app-icons/${icon.file}.png`} alt={`${icon.label} app icon`} width="96" height="96" loading="lazy" />
-      <span>{icon.label}</span>
-    </a>
-  ))}
-</div>
+{groups.map(({ title, icons }) => (
+  <h4>{title}</h4>
+  <div class="icon-grid">
+    {icons.map(({ file, label }) => (
+      <div class="icon-card">
+        <a href={`/images/app-icons/tile/${file}.png`} download>
+          <img src={`/images/app-icons/tile/${file}.png`} alt={`${label} app icon`} width="96" height="96" loading="lazy" />
+          <span>{label}</span>
+        </a>
+        <a class="bare" href={`/images/app-icons/${file}.png`} download aria-label={`${label}: ${t("logo.icons.bare")}`}>
+          {t("logo.icons.bare")}
+        </a>
+      </div>
+    ))}
+  </div>
+))}
 
 <style>
+  h4 {
+    margin-top: var(--space-md);
+  }
+
   .icon-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -54,11 +54,15 @@ const icons = [
     margin-block: var(--space-md);
   }
 
-  .icon-card {
+  .icon-card,
+  .icon-card a {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-xs);
+  }
+
+  .icon-card {
     padding: var(--space-sm);
     border: 1px solid var(--color-border-primary);
     border-radius: var(--radius-lg);
@@ -69,8 +73,20 @@ const icons = [
     text-align: center;
   }
 
+  .icon-card a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .icon-card .bare {
+    text-decoration: underline;
+  }
+
   .icon-card:hover {
     border-color: var(--color-accent);
+  }
+
+  .icon-card a:hover {
     color: var(--color-accent);
   }
 
