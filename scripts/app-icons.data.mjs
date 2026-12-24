@@ -486,4 +486,14 @@ export const ICONS = {
       `<g transform="rotate(38 256 256)"><rect x="232" y="56" width="48" height="190" rx="24" fill="${b}"/>` +
       `<path fill="${a}" d="M206 262h100q20 0 25 20l33 132q5 22-18 22H166q-23 0-18-22l33-132q5-20 25-20z"/><path d="M222 444v-86M290 444v-86" stroke="${gap}" stroke-width="16" stroke-linecap="round"/></g>`,
   },
+  "odoo-app": {
+    label: "App without an icon",
+    object: "a puzzle piece",
+    colors: ["#66758c", "#b3bfd0"],
+    replaces: "web,static/img/default_icon_app.png",
+    draw: (a, b, gap) =>
+      `<rect x="108" y="172" width="232" height="232" rx="40" fill="${b}"/>` +
+      `<circle cx="224" cy="156" r="50" fill="${b}"/><circle cx="224" cy="404" r="46" fill="${gap}"/>` +
+      `<circle cx="342" cy="288" r="58" fill="${a}" ${over(gap)}/>`,
+  },
 };

@@ -168,6 +168,7 @@ for (const name of names) {
 /** The file name in Open Style: the module of the menu it replaces. */
 const odooFile = (webIcon) => {
   const [module, file] = webIcon.split(",");
+  if (webIcon.endsWith("/default_icon_app.png")) return "app.png";
   if (module === "base") return `base_${file.split("/").pop()}`;
   return `${module === "sale_management" ? "sale" : module}.png`;
 };
