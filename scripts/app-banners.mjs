@@ -42,7 +42,7 @@ const BANNERS = {
     icon: "outlook-pro",
     name: "Mail Pro",
     tagline: "Your mailbox inside Odoo",
-    install: ["pan_mail_pro"],
+    install: ["pan_mail_pro/pan_mail_pro"],
   },
   "mcp-pro-governance": {
     icon: "mcp-pro",

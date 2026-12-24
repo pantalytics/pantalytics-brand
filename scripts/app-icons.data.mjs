@@ -64,7 +64,7 @@ export const ICONS = {
     label: "Outlook Pro",
     object: "a closed envelope",
     colors: ["#2a76c3", "#85d0ee"],
-    install: ["pan_outlook_pro_store/pan_outlook_pro", "pan_mail_pro"],
+    install: ["pan_outlook_pro_store/pan_outlook_pro", "pan_mail_pro/pan_mail_pro"],
     draw: (a, b, gap) =>
       `<rect x="92" y="128" width="328" height="256" rx="56" fill="${a}"/>` +
       `<path fill="${b}" ${over(gap)} d="M148 128h216c48 0 66 40 32 68l-108 90q-32 26-64 0L116 196c-34-28-16-68 32-68z"/>`,
@@ -73,10 +73,30 @@ export const ICONS = {
     label: "AI Pro",
     object: "one large sparkle with a small one",
     colors: ["#835cbe", "#eaa4d2"],
-    install: ["../pan_ai_pro/pan_ai_pro/static/description/icon.png"],
+    install: ["pan_ai_pro/pan_ai_pro", "pan_ai_pro/pan_ai_pro_enterprise"],
     draw: (a, b) =>
       `<path ${round(a, 20)} d="M222 124Q246 248 376 272Q246 296 222 420Q198 296 68 272Q198 248 222 124z"/>` +
       `<path ${round(b, 20)} d="M372 88Q382 138 432 148Q382 158 372 208Q362 158 312 148Q362 138 372 88z"/>`,
+  },
+  "crm-pro": {
+    label: "CRM Pro",
+    object: "a trophy cup",
+    colors: ["#b23a62", "#f3a78f"],
+    install: ["pan_crm_pro/pan_crm_pro"],
+    draw: (a, b, gap) =>
+      `<path d="M150 146h-22q-22 0-20 22c4 56 40 92 100 96M362 146h22q22 0 20 22c-4 56-40 92-100 96" ${line(b, 38)}/>` +
+      `<path fill="${b}" d="M226 290h60v66h28a36 36 0 0 1 36 36q0 24-24 24H186q-24 0-24-24a36 36 0 0 1 36-36h28z"/>` +
+      `<path fill="${a}" ${over(gap)} d="M170 92h172q30 0 28 30l-6 74c-6 72-50 118-108 118s-102-46-108-118l-6-74q-2-30 28-30z"/>`,
+  },
+  "import-pro": {
+    label: "Import Pro",
+    object: "a file with an arrow going in",
+    colors: ["#7fb95c", "#1d6470"],
+    install: ["pan_import_pro/pan_import_pro"],
+    draw: (a, b, gap) =>
+      `<path fill="${a}" d="M218 92h78v60a52 52 0 0 0 52 52h64v152a56 56 0 0 1-56 56H218a56 56 0 0 1-56-56V148a56 56 0 0 1 56-56z"/>` +
+      `<path ${round(b, 20)} d="M324 104l76 72h-56q-20 0-20-20z"/>` +
+      `<path d="M96 288h184M218 222l66 66-66 66" ${line(gap, 78)}/><path d="M96 288h184M218 222l66 66-66 66" ${line(b, 46)}/>`,
   },
   "style-pro": {
     label: "Open Style",
