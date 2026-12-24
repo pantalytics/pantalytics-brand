@@ -10,22 +10,28 @@ npm run build        # Production build (static)
 npm run preview      # Preview production build
 npm run check        # TypeScript/Astro type checker
 npm run icons        # Render app icons, logo mark and favicons from scripts/app-icons.mjs
+npm run banners      # Render app banners from scripts/app-banners.mjs (after icons)
 ```
 
 ## Icon system
 
-One symbol, two related colours, woodblock ink, no background. The set covers
-our own apps and the apps of Odoo Community, so a home screen looks like one
-family.
+Two families, decided by Rutger on 24 December 2026:
+
+- **The Pro apps, MCP Pro and Open Style keep the blue ring** with a painted
+  symbol: indigo ink and one purple accent on cream. They are finished pictures
+  in `public/images/app-icons/<name>.png`, listed in `RING_ICONS`; no script
+  draws them. Their banners (`app-banners/`) are finished pictures too.
+- **The Open apps and the apps of Odoo Community** have one symbol, two related
+  colours, woodblock ink and no background. The rules and scripts below are
+  about these.
 
 - **The symbol says what the app does.** One idea, drawn by us in chunky flat
   shapes with round corners, readable at 24 px. No outlines, gloss, shadow,
-  text, animals or robots; never traced from Odoo or anyone else. MCP Pro is the
-  exception on the object: the official Model Context Protocol mark.
+  text, animals or robots; never traced from Odoo or anyone else.
 - **Exactly two colours of one family**, a dark and a light one, at most about
   60 degrees of hue apart. People find an app by its colour, so an Odoo app
   stays near a colour of Odoo's own icon, and apps that often stand together
-  differ in hue, or in lightness and shape. MCP Pro is petrol and purple.
+  differ in hue, or in lightness and shape.
 - **White is a gap, not paint.** Odoo Enterprise and Open Style draw the white
   tile themselves, so `static/description/icon.png` holds the bare symbol on a
   transparent background, 92% of the canvas on its longest side (a full block a
@@ -39,10 +45,25 @@ and `tile/<name>.png`, and `_contact-sheet.png` to judge by eye: on the tile, in
 greyscale, and bare on white, grey and dark. `-- --install` copies the bare PNGs
 into the Odoo addon repos listed per icon; `-- --odoo <folder>` writes the
 Community set for Open Style with its `index.json`. The brand page reads the
-same data file. The logo mark and the favicon keep the ring.
+same data file. The logo mark and the favicon have the ring.
 
-Tried and rejected: painted objects in a ring, gradient tiles with gloss, one
-colour for all apps, and bright unrelated colour pairs.
+Tried and rejected for the Open apps: gradient tiles with gloss, one colour for
+all apps, and bright unrelated colour pairs. Tried and rejected for the Pro apps:
+the woodblock style.
+
+## App banners
+
+The first `images` entry of an Odoo module, 1120x560, everything inside the
+16:9 centre. One template for the Open apps: the icon on its tile, the name, a few plain words
+that say what the app does, on a woodblock print of hills. The print is one grey
+picture (`scripts/app-banners-print.jpg`, made with Flux); the script prints it
+in the icon's two colours, so a new app needs only a line in `BANNERS`. The sky
+behind the text stays pale and the text dark. `npm run banners` writes
+`public/images/app-banners/<name>.png` (`CHROME=` for another browser path),
+`-- --install` copies them into the Odoo addon repos.
+
+Tried and rejected: the icon on flat dark, and a plain fade of one colour, which
+leaves out the app's second colour.
 
 ## Skills: one source for people and AI
 
