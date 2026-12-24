@@ -1,7 +1,7 @@
 /**
  * App banners: the first `images` entry of each Odoo module, which is the
  * only picture the Odoo app store shows on its cards (and the thumbnail on
- * the MCP Pro app store tiles). One template for every app: the icon on its
+ * the MCP Pro app store tiles). One template for the Open apps: the icon on its
  * tile, the name and a few words that say what the app does, on a woodblock
  * print of hills in the app's own two colours.
  *
@@ -38,36 +38,6 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 
 /** banner name → icon, name, tagline, install targets (module dirs) */
 const BANNERS = {
-  "mail-pro": {
-    icon: "outlook-pro",
-    name: "Mail Pro",
-    tagline: "Your mailbox inside Odoo",
-    install: ["pan_mail_pro/pan_mail_pro"],
-  },
-  "mcp-pro-governance": {
-    icon: "mcp-pro",
-    name: "MCP Pro Governance",
-    tagline: "Audit log and API keys for AI",
-    install: ["odoo-mcp-pro-governance/pan_mcp_pro_governance"],
-  },
-  "open-style": {
-    icon: "style-pro",
-    name: "Open Style",
-    tagline: "A clean theme for Odoo",
-    install: ["odoo-open-style/pan_style_pro"],
-  },
-  "self-learning": {
-    icon: "self-learning",
-    name: "Odoo Self Learning",
-    tagline: "See how your team uses Odoo",
-    install: ["odoo-self-learning/pan_self_learning"],
-  },
-  "ai-pro": {
-    icon: "ai-pro",
-    name: "AI Pro",
-    tagline: "AI in Odoo with your own key",
-    install: ["pan_ai_pro/pan_ai_pro"],
-  },
   "open-accounting": {
     icon: "open-accounting",
     name: "Open Accounting",

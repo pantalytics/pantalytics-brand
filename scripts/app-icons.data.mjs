@@ -1,5 +1,6 @@
 /**
- * The app icons: one entry per app, in the order of the sheet.
+ * The icons of the Open apps and of Odoo's own: one entry per app, in the order of
+ * the sheet. The Pro apps and Open Style have the ring: RING_ICONS, at the end.
  *
  *   label    the app's name
  *   object   what the symbol shows: one idea. Drawn by us, never traced.
@@ -33,106 +34,6 @@ const cog = () => {
 };
 
 export const ICONS = {
-  "mcp-pro": {
-    label: "MCP Pro",
-    object: "the Model Context Protocol mark",
-    colors: ["#17363d", "#9b99ff"],
-    install: ["odoo-mcp-pro-governance/pan_mcp_pro_governance"],
-    draw: (a, b) =>
-      `<g transform="translate(14 2)"><path d="M272 158L178 252a40 40 0 0 0 57 57l94-94" ${line(b, 34)}/>` +
-      `<path d="M112 258L240 130a42 42 0 0 1 60 60L206 284" ${line(a, 34)}/><path d="M206 284l94-94a42 42 0 0 1 60 60L248 362l28 28" ${line(a, 34)}/></g>`,
-  },
-  "audit-log": {
-    label: "Audit Log",
-    object: "a log page with a tick seal",
-    colors: ["#4e6582", "#aaa8ee"],
-    install: ["odoo-mcp-pro-governance/pan_mcp_auditlog"],
-    draw: (a, b, gap) =>
-      `<rect x="112" y="96" width="248" height="312" rx="54" fill="${a}"/><path d="M172 172h128M172 236h84" ${line(gap, 30)}/>` +
-      `<circle cx="336" cy="340" r="76" fill="${b}" ${over(gap)}/><path d="M302 342l24 24 44-48" ${line(gap, 24)}/>`,
-  },
-  "user-roles": {
-    label: "User Roles",
-    object: "a shield with a person in it",
-    colors: ["#5152a4", "#d0b8ee"],
-    install: ["odoo-mcp-pro-governance/pan_mcp_user_role"],
-    draw: (a, b) =>
-      `<path fill="${a}" d="M246 92q10-7 20 0c40 28 82 40 122 43q18 1 18 19v88c0 92-58 146-140 178q-10 4-20 0c-82-32-140-86-140-178v-88q0-18 18-19c40-3 82-15 122-43z"/>` +
-      `<circle cx="256" cy="204" r="46" fill="${b}"/><path fill="${b}" d="M168 312c8-32 42-50 88-50s80 18 88 50c-22 28-50 46-88 62-38-16-66-34-88-62z"/>`,
-  },
-  "outlook-pro": {
-    label: "Outlook Pro",
-    object: "a closed envelope",
-    colors: ["#2a76c3", "#85d0ee"],
-    install: ["pan_outlook_pro_store/pan_outlook_pro", "pan_mail_pro/pan_mail_pro"],
-    draw: (a, b, gap) =>
-      `<rect x="92" y="128" width="328" height="256" rx="56" fill="${a}"/>` +
-      `<path fill="${b}" ${over(gap)} d="M148 128h216c48 0 66 40 32 68l-108 90q-32 26-64 0L116 196c-34-28-16-68 32-68z"/>`,
-  },
-  "ai-pro": {
-    label: "AI Pro",
-    object: "one large sparkle with a small one",
-    colors: ["#835cbe", "#eaa4d2"],
-    install: ["pan_ai_pro/pan_ai_pro", "pan_ai_pro/pan_ai_pro_enterprise"],
-    draw: (a, b) =>
-      `<path ${round(a, 20)} d="M222 124Q246 248 376 272Q246 296 222 420Q198 296 68 272Q198 248 222 124z"/>` +
-      `<path ${round(b, 20)} d="M372 88Q382 138 432 148Q382 158 372 208Q362 158 312 148Q362 138 372 88z"/>`,
-  },
-  "crm-pro": {
-    label: "CRM Pro",
-    object: "a trophy cup",
-    colors: ["#b23a62", "#f3a78f"],
-    install: ["pan_crm_pro/pan_crm_pro"],
-    draw: (a, b, gap) =>
-      `<path d="M150 146h-22q-22 0-20 22c4 56 40 92 100 96M362 146h22q22 0 20 22c-4 56-40 92-100 96" ${line(b, 38)}/>` +
-      `<path fill="${b}" d="M226 290h60v66h28a36 36 0 0 1 36 36q0 24-24 24H186q-24 0-24-24a36 36 0 0 1 36-36h28z"/>` +
-      `<path fill="${a}" ${over(gap)} d="M170 92h172q30 0 28 30l-6 74c-6 72-50 118-108 118s-102-46-108-118l-6-74q-2-30 28-30z"/>`,
-  },
-  "import-pro": {
-    label: "Import Pro",
-    object: "a file with an arrow going in",
-    colors: ["#7fb95c", "#1d6470"],
-    install: ["pan_import_pro/pan_import_pro"],
-    draw: (a, b, gap) =>
-      `<path fill="${a}" d="M218 92h78v60a52 52 0 0 0 52 52h64v152a56 56 0 0 1-56 56H218a56 56 0 0 1-56-56V148a56 56 0 0 1 56-56z"/>` +
-      `<path ${round(b, 20)} d="M324 104l76 72h-56q-20 0-20-20z"/>` +
-      `<path d="M96 288h184M218 222l66 66-66 66" ${line(gap, 78)}/><path d="M96 288h184M218 222l66 66-66 66" ${line(b, 46)}/>`,
-  },
-  "style-pro": {
-    label: "Open Style",
-    object: "a painter's palette",
-    colors: ["#df7a9b", "#6e3d82"],
-    install: ["odoo-open-style/pan_style_pro"],
-    draw: (a, b) =>
-      `<path fill="${a}" d="M258 96c-94 0-166 68-166 160s70 160 162 160c36 0 48-24 40-52-10-34 10-58 44-58h26c38 0 56-24 56-64 0-86-70-146-162-146z"/>` +
-      `<circle cx="166" cy="262" r="30" fill="${b}"/><circle cx="212" cy="178" r="30" fill="${b}"/><circle cx="304" cy="172" r="30" fill="${b}"/>`,
-  },
-  "vaults": {
-    label: "Pantalytics Vaults",
-    object: "a safe door with a wheel",
-    colors: ["#205272", "#6ac9ce"],
-    draw: (a, b, gap) =>
-      `<rect x="136" y="360" width="68" height="60" rx="20" fill="${a}"/><rect x="308" y="360" width="68" height="60" rx="20" fill="${a}"/><rect x="96" y="92" width="320" height="304" rx="64" fill="${a}"/>` +
-      `<circle cx="256" cy="244" r="100" fill="${gap}"/><path d="M206 194l100 100M306 194L206 294" ${line(b, 32)}/><circle cx="256" cy="244" r="46" fill="${b}"/>`,
-  },
-  "self-learning": {
-    label: "Odoo Self-Learning",
-    object: "a light bulb",
-    colors: ["#eec651", "#a7611b"],
-    install: ["odoo-self-learning/pan_self_learning"],
-    draw: (a, b) =>
-      `<path fill="${a}" d="M256 84a122 122 0 0 1 76 217c-14 12-22 22-24 39H204c-2-17-10-27-24-39A122 122 0 0 1 256 84z"/>` +
-      `<rect x="200" y="356" width="112" height="34" rx="17" fill="${b}"/><rect x="222" y="404" width="68" height="28" rx="14" fill="${b}"/>`,
-  },
-  "knowledge-pro": {
-    label: "Knowledge Pro",
-    object: "an open book with a bookmark",
-    colors: ["#5360b3", "#d8abe2"],
-    install: ["odoo-knowledge-pro/pan_knowledge_pro"],
-    draw: (a, b, gap) =>
-      `<path fill="${a}" d="M248 164c-36-28-84-38-130-36q-22 1-22 22v190q0 20 22 20c46-1 90 8 130 38zM264 164c36-28 84-38 130-36q22 1 22 22v190q0 20-22 20c-46-1-90 8-130 38z"/>` +
-      `<path fill="${b}" ${over(gap)} d="M312 104h40q10 0 10 10v132q0 12-10 4l-20-16-20 16q-10 8-10-4V114q0-10 10-10z"/>`,
-  },
   "open-accounting": {
     label: "Open Accounting",
     object: "a calculator",
@@ -516,4 +417,20 @@ export const ICONS = {
       `<circle cx="224" cy="156" r="50" fill="${b}"/><circle cx="224" cy="404" r="46" fill="${gap}"/>` +
       `<circle cx="342" cy="288" r="58" fill="${a}" ${over(gap)}/>`,
   },
+};
+
+/**
+ * The apps of Pantalytics itself: the painted symbol in the blue ring. These are
+ * finished pictures in public/images/app-icons/<name>.png; no script draws them.
+ */
+export const RING_ICONS = {
+  "mcp-pro": "MCP Pro",
+  "audit-log": "Audit Log",
+  "user-roles": "User Roles",
+  "outlook-pro": "Mail Pro",
+  "ai-pro": "AI Pro",
+  "style-pro": "Open Style",
+  "self-learning": "Odoo Self-Learning",
+  "knowledge-pro": "Knowledge Pro",
+  "vaults": "Pantalytics Vaults",
 };
