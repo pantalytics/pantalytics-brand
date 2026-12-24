@@ -79,10 +79,10 @@ export const ICONS = {
       `<path ${round(b, 20)} d="M372 88Q382 138 432 148Q382 158 372 208Q362 158 312 148Q362 138 372 88z"/>`,
   },
   "style-pro": {
-    label: "Style Pro",
+    label: "Open Style",
     object: "a painter's palette",
     colors: ["#df7a9b", "#6e3d82"],
-    install: ["odoo-style-pro/pan_style_pro"],
+    install: ["odoo-open-style/pan_style_pro"],
     draw: (a, b) =>
       `<path fill="${a}" d="M258 96c-94 0-166 68-166 160s70 160 162 160c36 0 48-24 40-52-10-34 10-58 44-58h26c38 0 56-24 56-64 0-86-70-146-162-146z"/>` +
       `<circle cx="166" cy="262" r="30" fill="${b}"/><circle cx="212" cy="178" r="30" fill="${b}"/><circle cx="304" cy="172" r="30" fill="${b}"/>`,

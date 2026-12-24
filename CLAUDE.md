@@ -10,6 +10,7 @@ npm run build        # Production build (static)
 npm run preview      # Preview production build
 npm run check        # TypeScript/Astro type checker
 npm run icons        # Render app icons, logo mark and favicons from scripts/app-icons.mjs
+npm run banners      # Render app banners from scripts/app-banners.mjs (after icons)
 ```
 
 ## Icon system
@@ -43,6 +44,20 @@ same data file. The logo mark and the favicon keep the ring.
 
 Tried and rejected: painted objects in a ring, gradient tiles with gloss, one
 colour for all apps, and bright unrelated colour pairs.
+
+## App banners
+
+The first `images` entry of an Odoo module, 1120x560, everything inside the
+16:9 centre. One template: the icon on its tile, the name, a few plain words
+that say what the app does, on a woodblock print of hills. The print is one grey
+picture (`scripts/app-banners-print.jpg`, made with Flux); the script prints it
+in the icon's two colours, so a new app needs only a line in `BANNERS`. The sky
+behind the text stays pale and the text dark. `npm run banners` writes
+`public/images/app-banners/<name>.png` (`CHROME=` for another browser path),
+`-- --install` copies them into the Odoo addon repos.
+
+Tried and rejected: the icon on flat dark, and a plain fade of one colour, which
+leaves out the app's second colour.
 
 ## Skills: one source for people and AI
 
