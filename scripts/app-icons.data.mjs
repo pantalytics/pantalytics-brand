@@ -92,6 +92,100 @@ export const ICONS = {
       `<rect x="112" y="272" width="84" height="128" rx="30" fill="${a}"/><rect x="214" y="196" width="84" height="204" rx="30" fill="${a}"/>` +
       `<rect x="316" y="112" width="84" height="288" rx="30" fill="${b}"/>`,
   },
+  "open-marketing-automation": {
+    label: "Open Marketing Automation",
+    object: "a megaphone",
+    colors: ["#c03a35", "#f7a072"],
+    install: ["odoo-open-marketing-automation/pan_marketing_automation", "odoo-open-marketing-automation/pan_marketing_automation_sms"],
+    draw: (a, b, gap) =>
+      `<g transform="rotate(-14 256 256)"><path fill="${b}" ${over(gap)} d="M176 296h70l24 96q6 28-22 28h-24q-20 0-26-20z"/>` +
+      `<path fill="${a}" d="M96 214a40 40 0 0 1 40-40h66v148h-66a40 40 0 0 1-40-40z"/><path ${round(a, 20)} d="M228 180L346 110V386L228 316z"/>` +
+      `<path d="M396 206a56 56 0 0 1 0 84" ${line(b, 38)}/></g>`,
+  },
+  "open-approvals": {
+    label: "Open Approvals",
+    object: "a rubber stamp",
+    colors: ["#a12e62", "#f09cb5"],
+    install: ["odoo-open-approvals/pan_approvals", "odoo-open-approvals/pan_approvals_purchase"],
+    draw: (a, b) =>
+      `<path fill="${a}" d="M256 88a72 72 0 0 1 72 72c0 40-30 54-30 92v10h50a52 52 0 0 1 52 52v24H112v-24a52 52 0 0 1 52-52h50v-10c0-38-30-52-30-92a72 72 0 0 1 72-72z"/>` +
+      `<rect x="112" y="358" width="288" height="56" rx="26" fill="${b}"/>`,
+  },
+  "open-planning": {
+    label: "Open Planning",
+    object: "three shifts, one of them being dragged",
+    colors: ["#587a1e", "#c0d85f"],
+    install: ["pan_planning", "pan_planning_holidays", "pan_planning_project", "pan_planning_sale", "pan_project_timeline", "pan_holidays_timeline", "pan_mrp_timeline", "pan_web_gantt", "pan_web_gantt_resource"].map((m) => `odoo-open-planning/${m}`),
+    draw: (a, b, gap) =>
+      `<rect x="92" y="112" width="206" height="84" rx="36" fill="${b}"/><rect x="150" y="214" width="270" height="84" rx="36" fill="${a}"/><rect x="214" y="316" width="184" height="84" rx="36" fill="${b}"/>` +
+      `<path d="M346 240v32M376 240v32" ${line(gap, 14)}/>`,
+  },
+  "open-barcode": {
+    label: "Open Barcode",
+    object: "a barcode under a scan line",
+    colors: ["#4a60b0", "#a9bdf2"],
+    install: ["odoo-open-barcode/pan_barcode", "odoo-open-barcode/pan_barcode_batch", "odoo-open-barcode/pan_barcode_mrp"],
+    draw: (a, b, gap) =>
+      `<path fill="${a}" d="M118 104h20a16 16 0 0 1 16 16v272a16 16 0 0 1-16 16h-20a16 16 0 0 1-16-16V120a16 16 0 0 1 16-16zM190 104h4a14 14 0 0 1 14 14v276a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V118a14 14 0 0 1 14-14zM246 104h40a16 16 0 0 1 16 16v272a16 16 0 0 1-16 16h-40a16 16 0 0 1-16-16V120a16 16 0 0 1 16-16zM338 104h4a14 14 0 0 1 14 14v276a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V118a14 14 0 0 1 14-14zM394 104h0a16 16 0 0 1 16 16v272a16 16 0 0 1-16 16h0a16 16 0 0 1-16-16V120a16 16 0 0 1 16-16z"/>` +
+      `<rect x="66" y="232" width="380" height="48" rx="24" fill="${b}" ${over(gap)}/>`,
+  },
+  "open-rental": {
+    label: "Open Rental",
+    object: "a key",
+    colors: ["#b5770e", "#f3cd5a"],
+    install: ["pan_rental", "pan_rental_loyalty", "pan_rental_pos", "pan_rental_repair", "pan_rental_schedule", "pan_rental_stock", "pan_website_rental", "pan_website_rental_stock"].map((m) => `odoo-open-rental/${m}`),
+    draw: (a, b, gap) =>
+      `<g transform="rotate(45 256 256)"><path fill="${b}" d="M250 224h178a32 32 0 0 1 32 32v0a32 32 0 0 1-32 32h-4v34a24 24 0 0 1-48 0v-34h-26v20a24 24 0 0 1-48 0v-20h-52z"/>` +
+      `<circle cx="160" cy="256" r="112" fill="${a}" ${over(gap)}/><circle cx="124" cy="256" r="34" fill="${gap}"/></g>`,
+  },
+  "open-quality": {
+    label: "Open Quality",
+    object: "a clipboard with a tick",
+    colors: ["#0a7f88", "#7cdccb"],
+    install: ["odoo-open-manufacturing/pan_quality", "odoo-open-manufacturing/pan_quality_mrp"],
+    draw: (a, b, gap) =>
+      `<rect x="116" y="112" width="280" height="308" rx="56" fill="${a}"/><rect x="184" y="76" width="144" height="76" rx="32" fill="${b}" ${over(gap)}/>` +
+      `<path d="M190 288l48 48 88-104" ${line(gap, 46)}/>`,
+  },
+  "open-shop-floor": {
+    label: "Open Shop Floor",
+    object: "a hard hat",
+    colors: ["#e8892f", "#97401f"],
+    install: ["odoo-open-manufacturing/pan_shop_floor", "odoo-open-manufacturing/pan_shop_floor_cost", "odoo-open-manufacturing/pan_shop_floor_quality"],
+    draw: (a, b, gap) =>
+      `<path fill="${a}" d="M116 322v-26a140 140 0 0 1 280 0v26z"/>` +
+      `<path fill="${a}" ${over(gap)} d="M236 122h40a26 26 0 0 1 26 26v128a26 26 0 0 1-26 26h-40a26 26 0 0 1-26-26V148a26 26 0 0 1 26-26z"/>` +
+      `<rect x="80" y="318" width="352" height="66" rx="33" fill="${b}" ${over(gap)}/>`,
+  },
+  "open-engineering-changes": {
+    label: "Open Engineering Changes",
+    object: "a drawing compass and its arc",
+    colors: ["#5a489f", "#b9a9f0"],
+    install: ["odoo-open-manufacturing/pan_plm", "odoo-open-manufacturing/pan_plm_quality"],
+    draw: (a, b, gap) =>
+      `<path d="M100 330a190 190 0 0 0 312 0" ${line(b, 38)}/>` +
+      `<g fill="none" stroke-linecap="round"><path d="M256 172L160 404M256 172l96 232" stroke="${gap}" stroke-width="80"/><path d="M256 172L160 404M256 172l96 232" stroke="${a}" stroke-width="48"/></g>` +
+      `<rect x="236" y="76" width="40" height="70" rx="18" fill="${a}"/><circle cx="256" cy="172" r="58" fill="${a}"/><circle cx="256" cy="172" r="22" fill="${gap}"/>`,
+  },
+  "open-appointments": {
+    label: "Open Appointments",
+    object: "a reception bell",
+    colors: ["#1f83c4", "#9adcf2"],
+    install: ["odoo-open-appointments/pan_appointments"],
+    draw: (a, b) =>
+      `<rect x="220" y="108" width="72" height="46" rx="22" fill="${b}"/><rect x="238" y="140" width="36" height="40" fill="${b}"/>` +
+      `<path fill="${a}" d="M104 312a152 146 0 0 1 304 0q0 18-18 18H122q-18 0-18-18z"/><rect x="84" y="348" width="344" height="60" rx="30" fill="${b}"/>`,
+  },
+  "open-timesheets": {
+    label: "Open Timesheets",
+    object: "an hourglass",
+    colors: ["#7d5038", "#e6bd8c"],
+    install: ["odoo-open-timesheets/pan_timesheets", "odoo-open-timesheets/pan_timesheets_sale"],
+    draw: (a, b, gap) =>
+      `<rect x="120" y="84" width="272" height="56" rx="27" fill="${a}"/><rect x="120" y="372" width="272" height="56" rx="27" fill="${a}"/>` +
+      `<path ${round(b, 20)} d="M158 166h196v18c0 42-44 56-72 72 28 16 72 30 72 72v18H158v-18c0-42 44-56 72-72-28-16-72-30-72-72z"/>` +
+      `<path ${round(a, 16)} d="M256 296c14 14 52 22 62 40H194c10-18 48-26 62-40z"/>`,
+  },
   "my-work": {
     label: "My Work",
     object: "a ticked box",

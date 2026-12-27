@@ -74,6 +74,66 @@ const BANNERS = {
     tagline: "Sales, cash and pipeline",
     install: ["odoo-open-dashboards/pan_dashboards"],
   },
+  "open-marketing-automation": {
+    icon: "open-marketing-automation",
+    name: "Open Marketing Automation",
+    tagline: "Campaigns that follow up",
+    install: ["odoo-open-marketing-automation/pan_marketing_automation"],
+  },
+  "open-approvals": {
+    icon: "open-approvals",
+    name: "Open Approvals",
+    tagline: "Requests, approved in order",
+    install: ["odoo-open-approvals/pan_approvals"],
+  },
+  "open-planning": {
+    icon: "open-planning",
+    name: "Open Planning",
+    tagline: "Shifts and tasks on a timeline",
+    install: ["odoo-open-planning/pan_planning"],
+  },
+  "open-barcode": {
+    icon: "open-barcode",
+    name: "Open Barcode",
+    tagline: "Receive, pick and count by scan",
+    install: ["odoo-open-barcode/pan_barcode"],
+  },
+  "open-rental": {
+    icon: "open-rental",
+    name: "Open Rental",
+    tagline: "Rent out, deliver and get back",
+    install: ["odoo-open-rental/pan_rental"],
+  },
+  "open-quality": {
+    icon: "open-quality",
+    name: "Open Quality",
+    tagline: "Checks and alerts on goods",
+    install: ["odoo-open-manufacturing/pan_quality"],
+  },
+  "open-shop-floor": {
+    icon: "open-shop-floor",
+    name: "Open Shop Floor",
+    tagline: "Work orders on a tablet",
+    install: ["odoo-open-manufacturing/pan_shop_floor"],
+  },
+  "open-engineering-changes": {
+    icon: "open-engineering-changes",
+    name: "Open Engineering Changes",
+    tagline: "New versions of your products",
+    install: ["odoo-open-manufacturing/pan_plm"],
+  },
+  "open-appointments": {
+    icon: "open-appointments",
+    name: "Open Appointments",
+    tagline: "Customers book a time online",
+    install: ["odoo-open-appointments/pan_appointments"],
+  },
+  "open-timesheets": {
+    icon: "open-timesheets",
+    name: "Open Timesheets",
+    tagline: "Fill in and approve the week",
+    install: ["odoo-open-timesheets/pan_timesheets"],
+  },
 };
 
 // ─── The ink: the greys of the print become the two colours of the icon ────
@@ -128,7 +188,7 @@ const html = async ({ icon, name, tagline }) => {
     display: flex; align-items: center; gap: 44px; padding: 0 0 64px 84px; box-sizing: border-box;
   }
   img { width: 300px; height: 300px; flex: none; filter: drop-shadow(0 6px 10px rgba(${NIGHT}, 0.16)); }
-  h1 { margin: 0 0 16px; font-size: 62px; font-weight: 700; white-space: nowrap; line-height: 1.05; letter-spacing: -0.015em; }
+  h1 { margin: 0 0 16px; font-size: 62px; font-weight: 700; max-width: 630px; line-height: 1.05; letter-spacing: -0.015em; }
   p { margin: 0; font-size: 40px; font-weight: 500; white-space: nowrap; line-height: 1.25; }
 </style>
 <img src="file://${ICONS}/${icon}.png">
