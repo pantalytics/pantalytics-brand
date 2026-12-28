@@ -90,12 +90,12 @@ the site explains and shows them.
 - Odoo UI screenshots: `node scripts/odoo-ui-shots.mjs` against a running
   Odoo 20 (`docs/odoo-ui-skill/screens/HOWTO.md`).
 
-## The cat
+## Decided things only
 
-The tabby with the purple bundle is the mascot of MCP Pro. Rules, scenes and the
-FLUX prompt: `skills/pantalytics-cat/SKILL.md`, shown on `/kat` and `/en/cat`
-(`cat.*` in both i18n files), images in `public/images/cat/`. Where she may
-appear in a product is `ui.cat.*`. Keep the three the same.
+Rutger, 28 December 2026: work goes on an Odoo card, research goes in the company
+vault (or on the card), and this brand guide holds what has been decided. No
+proposals here, also not with a label. The MCP Pro cat is one: only the rules
+under `ui.cat.*` (Product UI) are in the guide.
 
 ## Gone, do not bring back
 
