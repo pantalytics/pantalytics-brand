@@ -92,6 +92,10 @@ the site explains and shows them.
 
 ## The cat
 
+Status: proposal, not decided yet (28 December 2026), as is "Attention first, then
+recognition" on the design philosophy page. Remove the status line on the site and
+in the skill once it is decided.
+
 The tabby with the purple bundle is the mascot of MCP Pro. Rules, scenes and the
 FLUX prompt: `skills/pantalytics-cat/SKILL.md`, shown on `/kat` and `/en/cat`
 (`cat.*` in both i18n files), images in `public/images/cat/`. Where she may

@@ -5,6 +5,9 @@ description: How to draw and place the MCP Pro cat, the tabby with the purple bu
 
 # The MCP Pro cat
 
+**Status: proposal, not decided yet (2026-12-28).** The cat and these rules may
+still change. Ask before you use her in something new that goes public.
+
 One small round tabby with a purple cloth bundle is the mascot of MCP Pro. Her
 job is to make people stop who do not know us yet, and to show what they cannot
 see: AI doing work in Odoo.
