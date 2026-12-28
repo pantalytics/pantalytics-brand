@@ -12,6 +12,7 @@ const nlToEn: Record<string, string> = {
   "/design-filosofie": "/en/design-philosophy",
   "/product-ui": "/en/product-ui",
   "/odoo-ui": "/en/odoo-ui",
+  "/kat": "/en/cat",
   "/toolkit": "/en/toolkit",
   "/assets": "/en/assets",
   "/downloads": "/en/downloads",

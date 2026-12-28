@@ -13,6 +13,7 @@ Official brand identity guide for [Pantalytics](https://www.pantalytics.com).
 - Design philosophy
 - Product UI standard: how our products look, behave and talk
 - `skills/pantalytics-odoo-ui`: the AI skill for building screens inside Odoo 18, 19 and 20
+- `skills/pantalytics-cat`: how to draw and place the MCP Pro cat
 - Downloadable brand assets
 
 ## Development

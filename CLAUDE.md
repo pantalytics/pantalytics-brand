@@ -90,9 +90,21 @@ the site explains and shows them.
 - Odoo UI screenshots: `node scripts/odoo-ui-shots.mjs` against a running
   Odoo 20 (`docs/odoo-ui-skill/screens/HOWTO.md`).
 
+## The cat
+
+The tabby with the purple bundle is the mascot of MCP Pro. Rules, scenes and the
+FLUX prompt: `skills/pantalytics-cat/SKILL.md`, shown on `/kat` and `/en/cat`
+(`cat.*` in both i18n files), images in `public/images/cat/`. Where she may
+appear in a product is `ui.cat.*`. Keep the three the same.
+
+## Gone, do not bring back
+
+Grid and checkered backgrounds (the network pattern and the blueprint grid
+images), decided by Rutger on 28 December 2026. Old logos: see One logo.
+
 ## Transparent torn-edge assets
 
-Some Flux outputs (the blueprint series — `14*.png`) frame the cream
+Some Flux outputs (`14d-blueprint-fractal.png`) frame the cream
 paper inside an outer wash. Those need their paper shape cut out so the
 torn rim sits cleanly against any page background. Full-bleed visuals
 stay opaque and are used as rectangular cards on the website.
@@ -101,7 +113,7 @@ Workflow is **manual**: run Remove Background in Adobe Express on the
 torn-edge originals from `flux-output/`, save the resulting PNGs to
 `public/images/brand-assets-transparent/<name>.png`. Adobe Express gives
 the cleanest cutouts on tricky watercolour edges and the volume is small
-enough (~4 images) that automation isn't worth it.
+enough that automation isn't worth it.
 
 ## Conventions
 
@@ -129,6 +141,8 @@ enough (~4 images) that automation isn't worth it.
 - GitHub push to `main` → GitHub Actions → GitHub Pages
 - Custom domain: `brand.pantalytics.com` (CNAME in `public/`)
 - DNS: CNAME `brand.pantalytics.com` → `pantalytics.github.io`
+- CI is slow and costs money: build and test locally, share work between sessions
+  by pushing branches, and open one PR so CI runs once.
 
 ## Licensing
 - Code: MIT (`LICENSE-CODE`)

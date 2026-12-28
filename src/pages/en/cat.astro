@@ -1,0 +1,11 @@
+---
+import BrandLayout from "@/layouts/BrandLayout.astro";
+import MascotCat from "@/components/MascotCat.astro";
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations("en");
+---
+
+<BrandLayout title={t("cat.title")} lang="en" description={t("cat.intro")} activeSection="cat">
+  <MascotCat lang="en" />
+</BrandLayout>
