@@ -10,9 +10,8 @@
  * so a change of style is a change in one place. The SVG is the clean drawing;
  * the PNG has the ink, whose grain comes from app-icons-wood.jpg.
  *
- * Writes SVG + PNG (512 px) and a contact sheet to public/images/app-icons/,
- * regenerates the logo icon mark (public/images/logo/icon-blue.*) and the
- * site favicons. The logo keeps its ring.
+ * Writes SVG + PNG (512 px) and a contact sheet to public/images/app-icons/.
+ * The logo and the favicons come from logo.mjs.
  *
  * Usage:
  *   node scripts/app-icons.mjs                # the bare symbols
@@ -86,7 +85,6 @@ const TILE = (() => {
 
 // ─── Rendering ─────────────────────────────────────────────────────────────
 
-const png = (svg, size, dest) => sharp(Buffer.from(svg), { density: 300 }).resize(size, size).png().toFile(dest);
 /** 256 colours are plenty for two colours of ink, and a third of the size. */
 const SMALL = { palette: true, quality: 95 };
 const pixels = (svg) => sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer();
@@ -218,28 +216,3 @@ await sharp({ create: { width, height: strips.length * height, channels: 4, back
   .png()
   .toFile(`${OUT}/_contact-sheet.png`);
 console.log(`rendered ${names.length} icons${tile ? ", with and without the tile" : ""}`);
-
-// ─── The logo mark and the favicons: the wave in its ring ──────────────────
-
-if (!elsewhere) {
-  const NAVY = "#1a4f8c";
-  const LIGHT = "#c0d6e4";
-  const line = (w = 8) => `fill="none" stroke="${NAVY}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
-  const LINE = line();
-  // The logo mark: the fibre wave redrawn as three crossing strokes.
-const wave =
-  `<path d="M 46 166 C 86 86, 132 90, 210 118" ${LINE}/>` +
-  `<path d="M 46 132 C 100 106, 150 160, 210 150" ${line(6)} opacity="0.7"/>` +
-  `<path d="M 50 150 C 100 124, 156 80, 208 134" ${line(4)} opacity="0.45"/>`;
-  const ring = `
-  <circle cx="128" cy="128" r="112" fill="#ffffff"/>
-  <path fill="${NAVY}" fill-rule="evenodd" d="M 0,128 A 128,128 0 1,0 256,128 A 128,128 0 1,0 0,128 Z M 15.5,128 A 112.5,112.5 0 1,0 240.5,128 A 112.5,112.5 0 1,0 15.5,128 Z"/>
-  <path fill="${LIGHT}" fill-rule="evenodd" d="M 16,128 A 112,112 0 1,0 240,128 A 112,112 0 1,0 16,128 Z M 32,128 A 96,96 0 1,0 224,128 A 96,96 0 1,0 32,128 Z"/>`;
-  const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">${ring}\n  ${wave}\n</svg>\n`;
-  writeFileSync(resolve(ROOT, "public/images/logo/icon-blue.svg"), logo);
-  await png(logo, 2560, resolve(ROOT, "public/images/logo/icon-blue.png"));
-  writeFileSync(resolve(ROOT, "public/favicon.svg"), logo);
-  await png(logo, 32, resolve(ROOT, "public/favicon.png"));
-  await png(logo, 256, resolve(ROOT, "public/apple-touch-icon.png"));
-  await png(logo, 100, resolve(ROOT, "public/images/logo.png"));
-}

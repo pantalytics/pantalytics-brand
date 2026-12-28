@@ -1,6 +1,6 @@
 /**
  * The icons of the Open apps and of Odoo's own: one entry per app, in the order of
- * the sheet. The Pro apps and Open Style have the ring: RING_ICONS, at the end.
+ * the sheet. The painted ones have the ring: at the end.
  *
  *   label    the app's name
  *   object   what the symbol shows: one idea. Drawn by us, never traced.
@@ -420,17 +420,22 @@ export const ICONS = {
 };
 
 /**
- * The apps of Pantalytics itself: the painted symbol in the blue ring. These are
- * finished pictures in public/images/app-icons/<name>.png; no script draws them.
+ * The painted symbols in the blue ring, by what they stand for. These are finished
+ * pictures in public/images/app-icons/<name>.png; no script draws them.
+ * The company itself has the logo: logo.mjs.
  */
-export const RING_ICONS = {
+/** Products of our own, with their own address. They work without an app in Odoo. */
+export const PRODUCT_ICONS = {
   "mcp-pro": "MCP Pro",
-  "audit-log": "Audit Log",
-  "user-roles": "User Roles",
+  "vaults": "Vaults",
+};
+/** Apps you install in Odoo. */
+export const RING_APP_ICONS = {
   "outlook-pro": "Mail Pro",
   "ai-pro": "AI Pro",
-  "style-pro": "Open Style",
-  "self-learning": "Odoo Self-Learning",
   "knowledge-pro": "Knowledge Pro",
-  "vaults": "Pantalytics Vaults",
+  "style-pro": "Open Style",
+  "self-learning": "Self Learning",
+  "audit-log": "Open Governance: Audit Log",
+  "user-roles": "Open Governance: User Roles",
 };

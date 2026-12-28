@@ -9,7 +9,8 @@ npm run dev          # Astro dev server (localhost:4321)
 npm run build        # Production build (static)
 npm run preview      # Preview production build
 npm run check        # TypeScript/Astro type checker
-npm run icons        # Render app icons, logo mark and favicons from scripts/app-icons.mjs
+npm run icons        # Render app icons from scripts/app-icons.mjs
+npm run logo         # Render the small logo and the favicons from scripts/logo.mjs
 npm run banners      # Render app banners from scripts/app-banners.mjs (after icons)
 ```
 
@@ -19,7 +20,8 @@ Two families, decided by Rutger on 24 December 2026:
 
 - **The Pro apps, MCP Pro and Open Style keep the blue ring** with a painted
   symbol: indigo ink and one purple accent on cream. They are finished pictures
-  in `public/images/app-icons/<name>.png`, listed in `RING_ICONS`; no script
+  in `public/images/app-icons/<name>.png`, listed in `PRODUCT_ICONS`
+  (our own products) and `RING_APP_ICONS` (apps in Odoo); no script
   draws them. Their banners (`app-banners/`) are finished pictures too.
 - **The Open apps and the apps of Odoo Community** have one symbol, two related
   colours, woodblock ink and no background. The rules and scripts below are
@@ -45,7 +47,13 @@ and `tile/<name>.png`, and `_contact-sheet.png` to judge by eye: on the tile, in
 greyscale, and bare on white, grey and dark. `-- --install` copies the bare PNGs
 into the Odoo addon repos listed per icon; `-- --odoo <folder>` writes the
 Community set for Open Style with its `index.json`. The brand page reads the
-same data file. The logo mark and the favicon have the ring.
+same data file.
+
+**One logo**, decided by Rutger on 28 December 2026: the painted wave in the blue
+ring (`public/images/logo/logo.png`), and under 64 px the same wave in thick
+lines (`logo-small`). The gold version, the photographic wave, the three navy
+strokes and the "Streamline All Your Data" wordmark are gone; do not bring them
+back.
 
 Tried and rejected for the Open apps: gradient tiles with gloss, one colour for
 all apps, and bright unrelated colour pairs. Tried and rejected for the Pro apps:

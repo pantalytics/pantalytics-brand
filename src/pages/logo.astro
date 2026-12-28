@@ -10,45 +10,46 @@ const t = useTranslations("nl");
   <h1>{t("logo.h1")}</h1>
   <p class="brand-intro">{t("logo.intro")}</p>
 
-  <h2>{t("logo.variants.title")}</h2>
-  <p>{t("logo.variants.desc")}</p>
-
-  <h3>{t("logo.primary.title")}</h3>
-  <p>{t("logo.primary.desc")}</p>
+  <h2>{t("logo.main.title")}</h2>
+  <p>{t("logo.main.desc")}</p>
   <div class="logo-grid">
     <div class="logo-card" style="background-color: #ffffff;">
-      <img src="/images/logo/logo-blue.png" alt="Pantalytics logo blauw op witte achtergrond" />
-      <span class="logo-card-label" style="color: var(--color-text-inverse-secondary);">Primair — wit</span>
+      <img class="mark" src="/images/logo/logo.png" alt="Pantalytics logo" style="width: 140px; height: 140px;" />
+      <span class="logo-card-label" style="color: #4a5c5e;">wit</span>
     </div>
-    <div class="logo-card" style="background-color: var(--color-bg-primary);">
-      <img src="/images/logo/logo-blue.png" alt="Pantalytics logo blauw op donkere achtergrond" />
-      <span class="logo-card-label" style="color: var(--color-text-secondary);">Primair — donker</span>
+    <div class="logo-card" style="background-color: #002328;">
+      <img class="mark" src="/images/logo/logo.png" alt="Pantalytics logo" style="width: 140px; height: 140px;" />
+      <span class="logo-card-label" style="color: #c0d6e4;">donker</span>
     </div>
   </div>
 
-  <h3>{t("logo.gold.title")}</h3>
-  <p>{t("logo.gold.desc")}</p>
+  <h2>{t("logo.small.title")}</h2>
+  <p>{t("logo.small.desc")}</p>
   <div class="logo-grid">
     <div class="logo-card" style="background-color: #ffffff;">
-      <img src="/images/logo/logo-gold.png" alt="Pantalytics logo goud" />
-      <span class="logo-card-label" style="color: var(--color-text-inverse-secondary);">Goud — wit</span>
+      <img class="mark small" src="/images/logo/logo-small.svg" alt="" style="width: 56px; height: 56px;" />
+      <img class="mark small" src="/images/logo/logo-small.svg" alt="" style="width: 32px; height: 32px;" />
+      <img class="mark small" src="/images/logo/logo-small.svg" alt="" style="width: 16px; height: 16px;" />
+      <span class="logo-card-label" style="color: #4a5c5e;">wit · 56, 32, 16 px</span>
+    </div>
+    <div class="logo-card" style="background-color: #002328;">
+      <img class="mark small" src="/images/logo/logo-small.svg" alt="" style="width: 56px; height: 56px;" />
+      <img class="mark small" src="/images/logo/logo-small.svg" alt="" style="width: 32px; height: 32px;" />
+      <img class="mark small" src="/images/logo/logo-small.svg" alt="" style="width: 16px; height: 16px;" />
+      <span class="logo-card-label" style="color: #c0d6e4;">donker · 56, 32, 16 px</span>
     </div>
   </div>
 
-  <h3>{t("logo.icon.title")}</h3>
-  <p>{t("logo.icon.desc")}</p>
+  <h2>{t("logo.name.title")}</h2>
+  <p>{t("logo.name.desc")}</p>
   <div class="logo-grid">
-    <div class="logo-card logo-card-icon" style="background-color: #ffffff;">
-      <img src="/images/logo/icon-blue.png" alt="Pantalytics icon mark blauw" />
-      <span class="logo-card-label" style="color: var(--color-text-inverse-secondary);">Icon — blauw</span>
+    <div class="logo-card" style="background-color: #ffffff;">
+      <span class="with-name" style="color: #1b3a5c;"><img class="mark" src="/images/logo/logo-small.svg" alt="" style="width: 48px; height: 48px;" />Pantalytics</span>
+      <span class="logo-card-label" style="color: #4a5c5e;">wit</span>
     </div>
-    <div class="logo-card logo-card-icon" style="background-color: #ffffff;">
-      <img src="/images/logo/icon-gold.png" alt="Pantalytics icon mark goud" />
-      <span class="logo-card-label" style="color: var(--color-text-inverse-secondary);">Icon — goud</span>
-    </div>
-    <div class="logo-card logo-card-icon" style="background-color: var(--color-bg-primary);">
-      <img src="/images/logo/icon-blue.png" alt="Pantalytics icon mark blauw op donker" />
-      <span class="logo-card-label" style="color: var(--color-text-secondary);">Icon — blauw/donker</span>
+    <div class="logo-card" style="background-color: #002328;">
+      <span class="with-name" style="color: #ffffff;"><img class="mark" src="/images/logo/logo-small.svg" alt="" style="width: 48px; height: 48px;" />Pantalytics</span>
+      <span class="logo-card-label" style="color: #c0d6e4;">donker</span>
     </div>
   </div>
 
@@ -82,10 +83,24 @@ const t = useTranslations("nl");
       </ul>
     </div>
   </div>
+
+  <h2>{t("logo.old.title")}</h2>
+  <p>{t("logo.old.desc")}</p>
 </BrandLayout>
 
 <style>
-  .logo-card-icon img {
-    max-height: 120px;
+  .logo-card img.mark {
+    max-height: none;
+  }
+  .logo-card img.small + img.small {
+    margin-left: var(--space-md);
+  }
+  .with-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 500;
   }
 </style>

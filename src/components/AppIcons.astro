@@ -1,7 +1,7 @@
 ---
 import type { Locale } from "@/i18n/config";
 import { useTranslations } from "@/i18n/utils";
-import { ICONS, RING_ICONS } from "../../scripts/app-icons.data.mjs";
+import { ICONS, PRODUCT_ICONS, RING_APP_ICONS } from "../../scripts/app-icons.data.mjs";
 
 interface Props {
   lang?: Locale;
@@ -12,31 +12,38 @@ const t = useTranslations(lang);
 
 // The list the icons are rendered from, so the page cannot fall behind.
 const all = Object.entries(ICONS).map(([file, { label }]) => ({ file, label }));
-const ring = Object.entries(RING_ICONS).map(([file, label]) => ({ file, label }));
+const painted = [
+  { title: t("logo.icons.products"), desc: t("logo.icons.products.desc"), icons: Object.entries(PRODUCT_ICONS) },
+  { title: t("logo.icons.own"), desc: t("logo.icons.own.desc"), icons: Object.entries(RING_APP_ICONS) },
+];
 const groups = [
   { title: t("logo.icons.open"), icons: all.filter(({ file }) => !file.startsWith("odoo-")) },
   { title: t("logo.icons.odoo"), icons: all.filter(({ file }) => file.startsWith("odoo-")) },
 ];
 ---
 
-<h3 id="app-icons">{t("logo.icons.title")}</h3>
+<h2 id="app-icons">{t("logo.icons.title")}</h2>
 <p>{t("logo.icons.desc")}</p>
+{painted.map(({ title, desc, icons }) => (
+  <h3>{title}</h3>
+  <p>{desc}</p>
+  <div class="icon-grid">
+    {icons.map(([file, label]) => (
+      <div class="icon-card">
+        <a href={`/images/app-icons/${file}.png`} download>
+          <img src={`/images/app-icons/${file}.png`} alt={`${label} icon`} width="96" height="96" loading="lazy" />
+          <span>{label}</span>
+        </a>
+      </div>
+    ))}
+  </div>
+))}
+<h3>{t("logo.icons.noring")}</h3>
 <ul>
   <li>{t("logo.icons.rule.1")}</li>
   <li>{t("logo.icons.rule.2")}</li>
   <li>{t("logo.icons.rule.3")}</li>
 </ul>
-<h4>{t("logo.icons.own")}</h4>
-<div class="icon-grid">
-  {ring.map(({ file, label }) => (
-    <div class="icon-card">
-      <a href={`/images/app-icons/${file}.png`} download>
-        <img src={`/images/app-icons/${file}.png`} alt={`${label} app icon`} width="96" height="96" loading="lazy" />
-        <span>{label}</span>
-      </a>
-    </div>
-  ))}
-</div>
 {groups.map(({ title, icons }) => (
   <h4>{title}</h4>
   <div class="icon-grid">

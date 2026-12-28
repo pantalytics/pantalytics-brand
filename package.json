@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "icons": "node scripts/app-icons.mjs --tile",
+    "logo": "node scripts/logo.mjs",
     "banners": "node scripts/app-banners.mjs"
   },
   "dependencies": {

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs><clipPath id="paper"><circle cx="128" cy="128" r="97"/></clipPath></defs>
+  <circle cx="128" cy="128" r="104" fill="#f6f1e4" stroke="#c0d6e4" stroke-width="16"/>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#1a4f8c" stroke-width="16"/>
+  <g clip-path="url(#paper)" fill="none">
+    <path d="M28 166C70 158 88 130 128 131S176 106 226 100" stroke="#9b99ff" stroke-width="20"/>
+    <path d="M28 146C62 96 92 118 122 122S170 72 226 84" stroke="#1b3a5c" stroke-width="9"/>
+    <path d="M30 184C66 176 86 132 126 140S186 160 226 116" stroke="#1b3a5c" stroke-width="9"/>
+  </g>
+</svg>
